@@ -386,7 +386,7 @@ void exibir_contexto_bytes(FILE *arquivo, long pos_exata, const char *busca_norm
     char buffer[MARGEM_BYTES * 2 + MAX_LETRAS + 1];
     char tokens[MAX_TOKENS_LINHA * 2][MAX_LETRAS];
     long inicio_leitura = pos_exata - MARGEM_BYTES;
-
+    int divisor;
     if (inicio_leitura < 0)
     {
         inicio_leitura = 0;
@@ -414,7 +414,12 @@ void exibir_contexto_bytes(FILE *arquivo, long pos_exata, const char *busca_norm
     {
         if (strcmp(tokens[k], busca_norm) == 0)
         {
-            long estimativa = (long)(((double)k / (qtd_tokens > 0 ? qtd_tokens : 1)) * (double)lidos);
+            divisor = qtd_tokens;
+            if (divisor <= 0)
+            {
+                divisor = 1;
+            }
+            long estimativa = (long)(((double)k / (double)divisor) * (double)lidos);
             if (alvo_idx == -1 || labs(estimativa - deslocamento_alvo) < MARGEM_BYTES)
             {
                 alvo_idx = k;
