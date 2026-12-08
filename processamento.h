@@ -4,18 +4,15 @@
 #include<ctype.h>
 #define MAX_PALAVRAS 2000
 #define MAX_LETRAS 50
-#define MAX_LINHAS 100
+#define MAX_OCORRENCIAS 100
+#define JANELA_PALAVRAS 3
+#define MAX_TOKENS_LINHA 64
+#define MARGEM_BYTES 128
 typedef struct {
     char palavra[MAX_LETRAS];
-    long linhas[MAX_LINHAS];
-    int qtd_linhas;
+    long pos_ocorrencias[MAX_OCORRENCIAS];
+    int qtd_ocorrencias;
 } EntradaIndice;
-typedef struct {
-    char palavra[MAX_LETRAS];
-    int idx_palavra;
-    int prox_ocorrencia;
-    int ativa;
-} EstadoBusca;
 typedef struct {
     const char *com_acento;
     char sem_acento;
@@ -26,5 +23,5 @@ void guarda_ordenado (long pos_arquivo,char* token,EntradaIndice *indice, int* l
 int busca_binaria (int lidos, char* busca, EntradaIndice *indice,int* flag);
 void inicializa_indice (EntradaIndice *indice);
 void pesquisa_sequencial (char* nomeArquivo,EntradaIndice *indice,char* busca,int total_palavras);
-int mostrar_proxima_ocorrencia(const char *nome_arquivo, const EntradaIndice *indice, EstadoBusca *estado);
-void iniciar_busca(EstadoBusca *estado, const EntradaIndice *indice, int total_palavras, const char *busca);
+void pesquisa_binaria(char *nomeArquivo, EntradaIndice *indice, char *busca, int total_palavras);
+void exibir_contexto_bytes(FILE *arquivo, long pos_exata, const char *busca_norm);

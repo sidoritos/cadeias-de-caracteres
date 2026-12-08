@@ -1,23 +1,18 @@
 # depslib dependency file v1.0
-1796347739 source:c:\users\windows 10\onedrive\documentos\code blocks\cadeias de caracteres\processamento.c
-	<stdio.h>
-	<stdlib.h>
-	<string.h>
-	<ctype.h>
-	"processamento.h"
+1796733900 source:c:\users\windows 10\onedrive\documentos\code blocks\cadeias de caracteres\processamento.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
 	<ctype.h>
 	"processamento.h"
 
-1796348679 c:\users\windows 10\onedrive\documentos\code blocks\cadeias de caracteres\processamento.h
+1796738785 c:\users\windows 10\onedrive\documentos\code blocks\cadeias de caracteres\processamento.h
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
 	<ctype.h>
 
-1796347632 source:c:\users\windows 10\onedrive\documentos\code blocks\cadeias de caracteres\main.c
+1796738447 source:c:\users\windows 10\onedrive\documentos\code blocks\cadeias de caracteres\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
